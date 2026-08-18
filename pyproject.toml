@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnihm-zero"
+version = "0.1.0"
+description = "Multimodal humanoid motion generation with OmniHM-Zero"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "diffusers==0.37.0",
+    "numpy==1.26.4",
+    "safetensors==0.6.2",
+    "torch==2.7.0",
+    "transformers==4.57.0",
+]
+
+[project.optional-dependencies]
+flash = [
+    "flash-attn==2.7.4.post1",
+]
+
+[project.scripts]
+omnihm-zero = "omnihm_zero.inference:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["omnihm_zero*"]
+
+[tool.setuptools.package-data]
+omnihm_zero = ["assets/*.json", "assets/*.npy"]
